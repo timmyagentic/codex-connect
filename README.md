@@ -12,6 +12,7 @@ Codex Connect is the Codex-focused entry point for [**cc-connect-next**](https:/
 
 - 🧵 **Native mid-turn steering** — Codex is driven through its app-server backend over stdio, so messages sent while a turn is running join the *same* turn via Codex's native `turn/steer`. No second `codex exec` process, no queue-and-wait.
 - 🔒 **Privacy-first progress cards** — on Feishu, one agent turn stays in one native Card 2.0 message: `⏳ thinking → ⏳ calling tools → ✍️ answering → ✅ done`, with typewriter streaming. Only anonymous progress counts are rendered; reasoning text, tool names, inputs, and workdir details are never sent to the platform.
+- 🥇 **The deepest Feishu/Lark integration in this space** — Feishu is the reference platform, specified by an executable answer-card contract: mentions that genuinely notify, topic-scoped workspaces with context backfill, double-gated quoted-file access, and interactive permission cards. Details: [Feishu as a first-class platform](https://github.com/timmyagentic/cc-connect-next#-feishu-as-a-first-class-platform).
 - 📱 **15 chat platforms** — Feishu/Lark, Telegram, Slack, Discord, DingTalk, WeCom, WeChat, LINE, QQ, and more. One daemon hosts multiple projects, each binding a code directory to its own agent and platforms.
 - 🛠️ **Production niceties** — `doctor` diagnostics, launchd/systemd/Windows daemon, self-updating installs with checksum verification, voice in/out, cron & webhooks, i18n in five languages.
 

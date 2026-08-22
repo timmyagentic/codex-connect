@@ -12,6 +12,7 @@ Codex Connect 是 [**cc-connect-next**](https://github.com/timmyagentic/cc-conne
 
 - 🧵 **原生 mid-turn steering** — 通过 Codex app-server 后端（stdio）驱动，任务进行中发来的新消息会经 Codex 原生 `turn/steer` 并入*同一个* turn，不会另起 `codex exec` 进程，也不用排队等待。
 - 🔒 **隐私优先的进度卡片** — 在飞书上，一次 agent turn 全程停留在同一张原生 Card 2.0 卡片里：`⏳ 思考中 → ⏳ 调用工具 → ✍️ 回答中 → ✅ 完成`，最终答案打字机流式输出。卡片只显示匿名的进度计数；推理内容、工具名称、输入参数和工作目录永远不会发给平台。
+- 🥇 **同类工具里最深的飞书集成** — 飞书是基准平台，行为由可执行的回答卡片契约约束：真正能通知到人的 @、话题级工作区与上下文回填、双重门禁的引用文件访问、交互式权限卡片。详见[飞书是一等公民](https://github.com/timmyagentic/cc-connect-next/blob/main/README.zh-CN.md#-飞书是一等公民)。
 - 📱 **15 个聊天平台** — 飞书/Lark、Telegram、Slack、Discord、钉钉、企业微信、微信、LINE、QQ 等。一个守护进程托管多个项目，每个项目绑定自己的代码目录、智能体和平台。
 - 🛠️ **面向日常使用的配套** — `doctor` 诊断、launchd/systemd/Windows 守护进程、带校验和的自更新、语音输入输出、定时任务与 webhook、五种语言的完整 i18n。
 
