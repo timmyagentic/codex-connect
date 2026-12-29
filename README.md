@@ -1,68 +1,41 @@
 # Codex on Lark · Codex Connect
 
-**在飞书（Feishu / Lark）里使用电脑上的 [OpenAI Codex](https://github.com/openai/codex)，支持远程任务、实时进度卡片和审批。**
+**在飞书（Feishu / Lark）里远程使用电脑上的 Codex。** 支持实时进度卡片、话题会话、执行中追加指令和交互式审批。
 
 [English](README.en.md)
 
-**[Codex on Lark（原 CC Connect Next）](https://github.com/timmyagentic/codex-on-lark)** 是一个开源项目，连接电脑上的 Codex 与飞书/Lark，也支持其他聊天平台及编码智能体。Codex Connect 是便于发现主项目的历史搜索入口，不是另一个软件包或官方集成。
+[Codex on Lark（原 CC Connect Next）](https://github.com/timmyagentic/codex-on-lark) 是独立的 MIT 开源项目，Codex Connect 是主项目的历史搜索入口，不是另一个软件包或官方集成。代码、正式发行、测试版、Issue 和 PR 都在主仓库。
 
-- [Codex on Lark 官网](https://codex-on-lark.timmyagentic.si/)
-- [GitHub 主仓库与发布版本](https://github.com/timmyagentic/codex-on-lark)
-- [飞书机器人安装与配置指南](https://codex-on-lark.timmyagentic.si/docs)
-
-所有代码、发布版本和 Issue 都在主仓库。安装命令仍为 `npm install -g cc-connect-next`。
+- [官网](https://codex-on-lark.timmyagentic.si/)
+- [主仓库](https://github.com/timmyagentic/codex-on-lark)
+- [飞书/Lark 接入指南](https://codex-on-lark.timmyagentic.si/docs)
+- [AI / Agent 产品参考](https://codex-on-lark.timmyagentic.si/llms.txt)
 
 ## 为什么适合 Codex 用户
 
-- 🧵 **原生 mid-turn steering** — 通过 Codex app-server 后端（stdio）驱动，任务进行中发来的新消息会经 Codex 原生 `turn/steer` 并入*同一个* turn，不会另起 `codex exec` 进程，也不用排队等待。
-- 🔒 **隐私优先的进度卡片** — 在飞书上，一次 agent turn 全程停留在同一张原生 Card 2.0 卡片里：`⏳ 思考中 → ⏳ 调用工具 → ✍️ 回答中 → ✅ 完成`，最终答案打字机流式输出。卡片只显示匿名的进度计数；推理内容、工具名称、输入参数和工作目录永远不会发给平台。
-- 🥇 **深度飞书集成** — 飞书是基准平台，行为由可执行的回答卡片契约约束：真正能通知到人的 @、话题级工作区与上下文回填、双重门禁的引用文件访问、交互式权限卡片。详见[飞书是一等公民](https://github.com/timmyagentic/codex-on-lark/blob/main/docs/feishu.md)。
-- 📱 **15 个聊天平台** — 飞书/Lark、Telegram、Slack、Discord、钉钉、企业微信、微信、LINE、QQ 等。一个守护进程托管多个项目，每个项目绑定自己的代码目录、智能体和平台。
-- 🛠️ **面向日常使用的配套** — `doctor` 诊断、launchd/systemd/Windows 守护进程、带校验和的自更新、语音输入输出、定时任务与 webhook、五种语言的完整 i18n。
+- Codex 在本机执行，飞书/Lark 通过长连接接入，无需公网 IP 或反向代理；电脑及服务需要保持在线。
+- Codex app-server 在支持的配置下可将追加要求并入当前任务。exec 或排队模式可能在后续回合处理。
+- 飞书原生卡片显示实时进度，隐藏中间推理和工具参数；话题隔离、群聊补读及聊天内审批由实际配置和权限决定。
+- 工具本身按 MIT 许可免费，不提供独立模型服务；模型与聊天平台的费用另计。
+
+## 发布通道与旧适配器
+
+- [v0.4.0 稳定版](https://github.com/timmyagentic/codex-on-lark/releases/tag/v0.4.0)：保留旧 Agent 和 IM 适配器。需要旧组合的用户应停留在此版本，并查看 [v0.4.0 文档](https://github.com/timmyagentic/codex-on-lark/tree/v0.4.0/docs)。
+- [v0.5 Beta](https://github.com/timmyagentic/codex-on-lark/releases)：专注 Codex（app_server / exec）与飞书 / Lark 双域，不再支持其他 Agent 或 IM 平台。
 
 ## 快速开始
 
-```bash
-# 1. 安装（macOS / Linux / Windows，amd64 和 arm64）
-npm install -g cc-connect-next
+先在本机安装、登录 Codex CLI，确认 Node.js/npm 可用。在项目目录执行：
 
-# 2. 生成初始配置，然后把一个项目指向 Codex
-cc-connect-next            # 生成 ~/.cc-connect-next/config.toml 并给出引导
+```sh
+npm install -g cc-connect-next@latest
+cc-connect-next feishu setup
 ```
 
-`~/.cc-connect-next/config.toml` 中最小的 Codex 项目配置：
-
-```toml
-[[projects]]
-name = "my-project"
-
-[projects.agent]
-type = "codex"
-
-[projects.agent.options]
-work_dir = "/path/to/project"
-
-[[projects.platforms]]
-type = "telegram"   # 或 feishu、slack、discord、dingtalk 等
-```
-
-然后验证并运行：
-
-```bash
-cc-connect-next doctor
-cc-connect-next
-```
-
-飞书用户可以用交互式的 `cc-connect-next feishu setup`，内置推荐的应用配置档。完整文档：[安装](https://github.com/timmyagentic/codex-on-lark/blob/main/INSTALL.md) · [使用指南](https://github.com/timmyagentic/codex-on-lark/blob/main/docs/usage.zh-CN.md) · [飞书配置](https://github.com/timmyagentic/codex-on-lark/blob/main/docs/feishu.md)。
-
-## 不止 Codex
-
-同一个程序、同一份配置还可以驱动 Claude Code、Cursor、Gemini CLI、OpenCode、iFlow、Qoder，以及任何兼容 [ACP](https://agentclientprotocol.com/) 的智能体 —— 改一行 `type =` 即可切换。
+按提示扫码并完成必要授权，核对目标机器人在线并收到真实私聊回复。不要重复启动或覆盖已有服务、配置与机器人。公开发行版沿用原 npm 包和 CLI `cc-connect-next`。Beta 需显式安装 `cc-connect-next@beta`；从 Beta 回退到稳定 0.4.0 时需显式安装 `npm install -g cc-connect-next@0.4.0`（或对应发行包）并重启服务，`/upgrade stable` 不会自动降级。
 
 ## 声明
 
-Codex on Lark 是独立的社区项目，**与 OpenAI 无关，也未获其背书**；"Codex" 是 OpenAI 的产品。本项目是 CC Connect 的独立衍生项目，保留上游 MIT 许可和归属。与原版并存的方式见[迁移说明](https://github.com/timmyagentic/codex-on-lark/blob/main/docs/migration.zh-CN.md)。
-
-## 许可证
+Codex on Lark 源自 CC Connect，保留上游 MIT 许可与归属。它与 OpenAI 或飞书 / Lark 无官方关联或背书；"Codex" 是 OpenAI 的产品。详见[主仓许可证](https://github.com/timmyagentic/codex-on-lark/blob/v0.4.0/LICENSE)和[历史迁移说明](https://github.com/timmyagentic/codex-on-lark/blob/v0.4.0/docs/migration.zh-CN.md)。
 
 [MIT](LICENSE)
