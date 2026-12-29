@@ -25,14 +25,16 @@
 
 ## Quick start
 
-Install and sign in to the local Codex CLI, and ensure Node.js/npm are available. Run from your project directory:
+Install and sign in to the local Codex CLI, and ensure Node.js/npm are available.
+
+New installations currently default to the v0.5 beta and require the official lark-cli with built-in Skills. For an existing installation, update in place using its original command. For a new installation, run these commands in your project directory.
 
 ```sh
-npm install -g cc-connect-next@latest
-cc-connect-next feishu setup
+npm install -g codex-on-lark@beta
+codex-on-lark feishu setup
 ```
 
-Scan and complete the required authorization, check the target bot is online and verify a real direct-message task. Preserve existing services, configuration and bot bindings. Published versions still use the `cc-connect-next` npm package and command. Beta is opt-in via `cc-connect-next@beta`. To roll back, explicitly install `npm install -g cc-connect-next@0.4.0` (or the matching standalone release) and restart the service after active tasks finish. `/upgrade stable` does not automatically downgrade.
+Scan and complete the required authorization, check the target bot is online and verify a real direct-message task. Preserve existing services, configuration and bot bindings. For an existing `cc-connect-next` installation only, roll back with `npm install -g cc-connect-next@0.4.0` (or the matching standalone release) and restart the service after active tasks finish. `/upgrade stable` does not automatically downgrade.
 
 ## Disclaimer
 

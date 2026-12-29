@@ -25,14 +25,16 @@
 
 ## 快速开始
 
-先在本机安装、登录 Codex CLI，确认 Node.js/npm 可用。在项目目录执行：
+先在本机安装、登录 Codex CLI，确认 Node.js/npm 可用。
+
+新包目前默认安装 v0.5 测试版。接入时需要官方 lark-cli 和内置 Skills。已有安装请沿用原命令升级，不要重复安装。首次安装请在项目目录执行以下命令。
 
 ```sh
-npm install -g cc-connect-next@latest
-cc-connect-next feishu setup
+npm install -g codex-on-lark@beta
+codex-on-lark feishu setup
 ```
 
-按提示扫码并完成必要授权，核对目标机器人在线并收到真实私聊回复。不要重复启动或覆盖已有服务、配置与机器人。公开发行版沿用原 npm 包和 CLI `cc-connect-next`。Beta 需显式安装 `cc-connect-next@beta`；从 Beta 回退到稳定 0.4.0 时需显式安装 `npm install -g cc-connect-next@0.4.0`（或对应发行包）并重启服务，`/upgrade stable` 不会自动降级。
+按提示扫码并完成必要授权，核对目标机器人在线并收到真实私聊回复。不要重复启动或覆盖已有服务、配置与机器人。只有原本使用旧包的用户才应按以下方式回退到稳定版。等任务结束后执行 `npm install -g cc-connect-next@0.4.0`（或使用对应发行包），然后重启服务。`/upgrade stable` 不会自动降级。
 
 ## 声明
 
